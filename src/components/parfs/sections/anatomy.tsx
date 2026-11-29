@@ -297,9 +297,6 @@ export function ParfsAnatomy() {
                         left ? "left-0" : "right-0 flex-row-reverse",
                       )}
                     >
-                      <span className="font-mono-p fs-13 tracking-[0.04em] text-p-gold-light/70 uppercase">
-                        [+]
-                      </span>
                       <span className="font-mono-p fs-13 tracking-[0.04em] text-white uppercase">
                         {h.label}
                       </span>
@@ -318,7 +315,6 @@ export function ParfsAnatomy() {
               key={h.no}
               className="flex items-center gap-[12px] border-b border-white/10 pb-[14px]"
             >
-              <span className="p-mono text-p-gold-light">[+]</span>
               <span className="p-mono-sm text-white/45">{h.no}</span>
               <span className="p-mono text-white">{h.label}</span>
             </li>
