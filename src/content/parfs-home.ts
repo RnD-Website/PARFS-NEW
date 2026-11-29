@@ -57,7 +57,7 @@ export const parfsNocturne = {
 };
 
 export const parfsAnatomy = {
-  label: { no: "[02]", text: "The anatomy of a bottle" },
+  label: { text: "The anatomy of a bottle" },
   statement: "A vessel engineered to hold a memory — and release it slowly.",
   spec: "Every PARFS bottle is cut from 1.2 kg of weighted glass and capped in solid brass. A fine-mist atomiser releases 0.07 ml per spray — enough to wear, never to overwhelm.",
   image: { src: `${IMG}/anatomy-exploded-v2.webp`, alt: "Exploded view of the Nocturne 100 ml bottle: brass cap, atomiser, collar, perfume sphere and smoked glass base" },
@@ -121,7 +121,7 @@ export const parfsProducts: ParfsProduct[] = [
 ];
 
 export const parfsCollection = {
-  label: { no: "[03]", text: "The collection" },
+  label: { text: "The collection" },
   title: ["The Nocturne", "Edit"],
   cta: { label: "Discover the full collection", href: "/collection" },
 };
@@ -130,7 +130,7 @@ export const parfsCollection = {
 export const parfsFilm = {
   src: "/videos/parfs-ritual.mp4",
   poster: `${IMG}/ritual-poster.jpg`,
-  label: { no: "[04]", text: "The ritual" },
+  label: { text: "The ritual" },
   caption: "N°01 — Nocturne · The film",
 };
 

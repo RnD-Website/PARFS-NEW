@@ -18,7 +18,6 @@ export function ParfsCollection({ products }: { products: Record<string, Product
       {/* Centred heading (prev/next controls removed — all three cards are visible; they swipe on mobile) */}
       <div className="flex flex-col items-center gap-16 text-center max-lg:gap-[16px]">
         <p className="flex gap-10 p-mono" data-reveal="fade">
-          <span className="text-white/45">{label.no}</span>
           <span>{label.text}</span>
         </p>
         <SplitText as="h2" lines={title} className="font-italiana fs-100 uppercase max-lg:text-[clamp(48px,11vw,80px)]" lineClassName="leading-[0.92]" stagger={0.03} />

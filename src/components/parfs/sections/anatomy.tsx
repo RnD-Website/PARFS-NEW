@@ -202,7 +202,6 @@ export function ParfsAnatomy() {
           className="relative z-10 mx-auto flex max-w-[640px] flex-col items-center px-[20px] text-center lg:absolute lg:top-[11svh] lg:left-1/2 lg:w-680 lg:max-w-none lg:-translate-x-1/2 lg:px-0"
         >
           <p className="flex gap-10 p-mono" data-reveal="fade">
-            <span className="text-white/45">{label.no}</span>
             <span>{label.text}</span>
           </p>
           <SplitText

@@ -90,7 +90,6 @@ export function ParfsFilm() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-p-ink/50 via-transparent to-p-ink/60" />
 
         <p className="absolute top-40 left-40 flex gap-10 p-mono max-lg:top-[24px] max-lg:left-[20px]" data-reveal="fade">
-          <span className="text-white/45">{label.no}</span>
           <span>{label.text}</span>
         </p>
 

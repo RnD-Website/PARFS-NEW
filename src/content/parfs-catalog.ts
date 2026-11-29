@@ -235,7 +235,7 @@ export const parfsCatalog: CatalogItem[] = [
 ];
 
 export const collectionPage = {
-  label: { no: "[01]", text: "The collection" },
+  label: { text: "The collection" },
   title: "Every PARFS fragrance",
   intro: "From the Nocturne edit to the extraits — each bottle cut from weighted glass and capped in solid brass.",
   more: "Every skin. Every ritual. Fragrance without boundaries. Explore the full wardrobe of PARFS scents — woody, floral, amber and fresh — in eau de parfum and extrait strengths, each made to be worn close and remembered long after.",
