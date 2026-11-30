@@ -168,7 +168,7 @@ export const parfsPromise = {
 
 export const parfsFooter = {
   contact: { title: "Contact us", email: "hello@parfs.com", phone: "+880 1700 000 000" },
-  subscribe: { title: "Subscribe to the Maison", lines: ["Subscribe to", "the Maison"], sub: "Early access · Private launches · Rituals" },
+  subscribe: { title: "Subscribe to the Maison", sub: "Early access · Private launches · Rituals" },
   socials: [
     { label: "Instagram", href: null as string | null },
     { label: "TikTok", href: null as string | null },

@@ -36,100 +36,89 @@ export function ParfsFooter() {
   // No footer on checkout (distraction-free, like a hosted checkout).
   if (pathname === "/checkout") return null;
 
-  // Rounded "pill" controls, as in the reference footer.
-  const pill =
-    "group inline-flex h-64 items-center gap-24 rounded-full border border-white/35 px-28 p-mono text-white transition-colors hover:border-white max-lg:h-[52px] max-lg:gap-[16px] max-lg:px-[22px]";
-  const bigLink = "p-body fs-28 leading-[1.25] text-white max-lg:text-[22px]";
+  const colTitle = "p-mono-sm text-white/40";
+  const linkCls = "p-mono text-white p-underline";
 
   return (
-    <footer className="relative overflow-hidden bg-black px-40 pt-200 pb-28 text-white max-lg:px-[20px] max-lg:pt-[96px] max-lg:pb-[24px]">
-      <div className="flex items-end justify-between gap-[40px] max-lg:flex-col max-lg:items-stretch">
-        {/* Headline + subscribe / contact pills */}
-        <div className="flex flex-col gap-40 max-lg:gap-[28px]">
-          <div className="flex flex-col gap-20 max-lg:gap-[14px]">
-            <SplitText
-              as="h2"
-              lines={subscribe.lines}
-              by="word"
-              className="p-body fs-96 leading-[0.98] tracking-[-0.035em] max-lg:text-[clamp(44px,12vw,72px)]"
-            />
-            <p className="p-mono-sm text-white/50" data-reveal="fade">
-              {subscribe.sub}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-16 max-lg:gap-[12px]" data-reveal="fade" data-reveal-delay="0.1">
-            <form onSubmit={onSubmit} className={`${pill} w-420 focus-within:border-white max-lg:w-full`}>
-              <label className="min-w-0 flex-1">
-                <span className="sr-only">Your email</span>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="YOUR EMAIL"
-                  autoComplete="email"
-                  className="w-full bg-transparent p-mono text-white outline-none placeholder:text-white/45"
-                />
-              </label>
-              <button type="submit" disabled={state.status === "sending"} className="p-mono whitespace-nowrap text-p-gold-light transition-colors hover:text-white disabled:opacity-50">
-                {state.status === "sending" ? "Sending…" : "Send"} <span aria-hidden className="ml-6 inline-block">→</span>
-              </button>
-            </form>
-            <a href={`mailto:${contact.email}`} className={pill}>
-              {contact.email} <span aria-hidden>@</span>
-            </a>
-            <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className={pill}>
-              {contact.phone} <span aria-hidden className="inline-block transition-transform duration-500 group-hover:translate-x-4">→</span>
-            </a>
-          </div>
-          <p aria-live="polite" className={`-mt-24 min-h-[1em] p-mono-sm max-lg:-mt-[16px] ${state.status === "error" ? "text-[#e9a08a]" : "text-p-gold-light"}`}>
-            {state.message}
-          </p>
+    <footer className="relative overflow-hidden bg-gradient-to-b from-[#3a4456] via-[#141820] via-55% to-p-ink px-40 pt-110 pb-36 text-white max-lg:px-[20px] max-lg:pt-[80px] max-lg:pb-[28px]">
+      <div className="flex items-center justify-between gap-[40px] max-lg:flex-col max-lg:items-stretch">
+        {/* Contact */}
+        <div className="flex flex-col gap-14 max-lg:order-2 max-lg:gap-[14px]" data-reveal="fade">
+          <p className={colTitle}>{contact.title}</p>
+          <a href={`mailto:${contact.email}`} className={linkCls}>
+            → {contact.email}
+          </a>
+          <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className={linkCls}>
+            → {contact.phone}
+          </a>
         </div>
 
-        {/* Socials */}
-        <nav aria-label="Socials" className="flex flex-col pb-56 lg:mr-[12%] max-lg:pb-0" data-reveal="fade" data-reveal-delay="0.2">
-          {socials.map((s) =>
-            s.href ? (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={`${bigLink} p-underline`}>
-                {s.label}
-              </a>
-            ) : (
-              <span key={s.label} className={bigLink}>
-                {s.label}
-              </span>
-            ),
-          )}
-        </nav>
+        {/* Subscribe */}
+        <div className="border border-p-gold-light/35 p-8 max-lg:order-1 max-lg:p-[8px]" data-reveal="fade" data-reveal-delay="0.1">
+          <form onSubmit={onSubmit} className="flex w-500 flex-col items-center gap-18 border border-p-gold-light/35 px-44 py-40 max-lg:w-full max-lg:gap-[18px] max-lg:px-[20px] max-lg:py-[36px]">
+            <h2 className="text-center font-italiana fs-32 leading-[normal] tracking-[0.06em] uppercase max-lg:text-[26px] lg:whitespace-nowrap">{subscribe.title}</h2>
+            <p className="text-center p-mono-sm text-white/50">{subscribe.sub}</p>
+            <label className="flex w-full items-center justify-between gap-12 border-b border-white/35 py-14 transition-colors focus-within:border-p-gold-light max-lg:py-[14px]">
+              <span className="sr-only">Your email</span>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="YOUR EMAIL"
+                autoComplete="email"
+                className="min-w-0 flex-1 bg-transparent p-mono text-white outline-none placeholder:text-white/45"
+              />
+              <button type="submit" disabled={state.status === "sending"} className="group p-mono whitespace-nowrap text-p-gold-light transition-colors hover:text-white disabled:opacity-50">
+                {state.status === "sending" ? "Sending…" : "Send"} <span className="inline-block transition-transform duration-500 group-hover:translate-x-4">→</span>
+              </button>
+            </label>
+            <p aria-live="polite" className={`min-h-[1em] p-mono-sm ${state.status === "error" ? "text-[#e9a08a]" : "text-p-gold-light"}`}>
+              {state.message}
+            </p>
+          </form>
+        </div>
+
+        {/* Socials + legals */}
+        <div className="flex gap-64 max-lg:order-3 max-lg:gap-[64px]" data-reveal="fade" data-reveal-delay="0.2">
+          <div className="flex flex-col gap-14 max-lg:gap-[14px]">
+            <p className={colTitle}>Socials</p>
+            {socials.map((s) =>
+              s.href ? (
+                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={linkCls}>
+                  {s.label}
+                </a>
+              ) : (
+                <span key={s.label} className="p-mono text-white">
+                  {s.label}
+                </span>
+              ),
+            )}
+          </div>
+          <div className="flex flex-col gap-14 max-lg:gap-[14px]">
+            <p className={colTitle}>Legals</p>
+            {legals.map((l) => (
+              <Link key={l.label} href={l.href} className={linkCls}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Giant wordmark, edge to edge */}
+      {/* Giant wordmark */}
       <SplitText
         as="p"
         lines="PARFS"
-        // Font size = content width ÷ 2.91 (the width-to-size ratio of "PARFS" in Italiana), so it spans edge to edge.
-        className="mt-120 font-italiana text-[calc((100vw-var(--spacing)*80)*0.343)] max-lg:text-[calc((100vw-40px)*0.343)] leading-[0.8] tracking-[0.02em] whitespace-nowrap text-white [text-box:trim-both_cap_alphabetic] max-lg:mt-[64px]"
+        className="mt-80 font-italiana fs-472 leading-[0.85] tracking-[10px] lg:tracking-[calc(var(--spacing)*10)] whitespace-nowrap text-p-gold-light [text-box:trim-both_cap_alphabetic] max-lg:mt-[56px] max-lg:text-[27vw]"
         stagger={0.07}
       />
 
-      <div className="mt-40 grid grid-cols-[1fr_auto_1fr_auto] items-center gap-24 p-body fs-15 text-white max-lg:mt-[28px] max-lg:grid-cols-1 max-lg:gap-[14px] max-lg:text-[13px]">
-        <p>{copyright}</p>
-        <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-20 gap-y-6 max-lg:justify-start max-lg:gap-x-[16px]">
-          {legals.map((l) => (
-            <Link key={l.label} href={l.href} className="p-underline">
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <p className="text-right max-lg:text-left">{region}</p>
-        <button
-          type="button"
-          onClick={() => scrollToTarget(0)}
-          aria-label="Back to top"
-          className="grid size-32 place-items-center rounded-[6px] bg-white text-black transition-transform hover:-translate-y-2 max-lg:size-[32px]"
-        >
-          ↑
+      <div className="mt-80 flex items-start justify-between border-t border-white/15 pt-24 p-mono-sm max-lg:mt-[48px] max-lg:flex-col max-lg:gap-[12px] max-lg:pt-[20px]">
+        <p className="text-white/50">{copyright}</p>
+        <p className="text-white/50">{region}</p>
+        <button type="button" onClick={() => scrollToTarget(0)} className="group text-white">
+          Back to top <span className="inline-block transition-transform duration-500 group-hover:-translate-y-3">↑</span>
         </button>
       </div>
     </footer>
