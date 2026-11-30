@@ -167,8 +167,17 @@ export const parfsPromise = {
 };
 
 export const parfsFooter = {
+  headline: ["A signature scent starts", "with a conversation. Let's talk"],
+  cta: { label: "Book a consultation", href: "/contact" },
   contact: { title: "Contact us", email: "hello@parfs.com", phone: "+880 1700 000 000" },
-  subscribe: { title: "Subscribe to the Maison", lines: ["Subscribe to", "the Maison"], sub: "Early access · Private launches · Rituals" },
+  /** Kept low-key in the footer (no headline) — a single underlined field. */
+  subscribe: { title: "Newsletter", sub: "Early access · Private launches · Rituals" },
+  nav: [
+    { label: "Collection", href: "/collection" },
+    { label: "The Maison", href: "/about" },
+    { label: "Consultation", href: "/contact" },
+    { label: "FAQ", href: "/faq" },
+  ],
   socials: [
     { label: "Instagram", href: null as string | null },
     { label: "TikTok", href: null as string | null },
